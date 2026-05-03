@@ -439,6 +439,25 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
 /* 쉼터 탭 검색 포커스 → 보라 */
 #view16 .hist-search:focus{border-color:var(--shelter)}
 .search-count{font-size:11px;color:var(--text3);margin-left:6px;font-weight:500}
+/* ── PC 사이드바 레이아웃 (769px 이상) ── */
+@media(min-width:769px){
+  .app-layout{display:flex;min-height:calc(100vh - 65px);align-items:flex-start}
+  .sidebar{width:196px;min-width:196px;flex-shrink:0;background:var(--card);border-right:1px solid var(--border);position:sticky;top:65px;height:calc(100vh - 65px);overflow-y:auto;overflow-x:hidden}
+  /* cat-toggle 세로로 */
+  .cat-toggle{position:static!important;flex-direction:column;border-bottom:none;padding:10px 8px;gap:3px;overflow-x:visible;background:transparent;z-index:auto}
+  .cat-btn{width:100%;text-align:left;justify-content:flex-start;padding:10px 12px;font-size:13px}
+  /* subtabs 세로로 */
+  .subtabs{flex-direction:column;border-bottom:none;padding:0 8px 8px;overflow-x:visible;overflow-y:visible;position:static!important}
+  .subtab{width:100%;text-align:left;padding:8px 12px;border-bottom:none!important;border-left:3px solid transparent;border-radius:8px;white-space:normal;flex-shrink:0;font-size:12px}
+  .subtab.active{border-left-color:var(--p)!important;background:var(--p-light);color:var(--p-dark)}
+  .subtab.active.shield{border-left-color:var(--s)!important;background:var(--s-light);color:var(--s-dark)}
+  .subtab.active.analytics{border-left-color:#BA7517!important;background:#FAEEDA;color:#854F0B}
+  .subtab.shelter.active{border-left-color:var(--shelter)!important;background:var(--shelter-light);color:var(--shelter-dark)}
+  /* 사이드바 구분선 */
+  .sidebar-divider{height:1px;background:var(--border);margin:6px 8px}
+  /* main 최대폭 해제 */
+  .main{max-width:none!important;margin:0!important;flex:1;min-width:0}
+}
 /* ── 로그인 화면 ── */
 #login-screen{position:fixed;inset:0;background:linear-gradient(160deg,#EAF7F2 0%,#F2F6FA 60%,#EDE9FE 100%);display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px}
 .login-card{background:#fff;border-radius:24px;box-shadow:0 8px 40px rgba(59,171,128,.15);padding:40px 32px;width:100%;max-width:360px;text-align:center}
@@ -499,6 +518,9 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
 </div>
 
 <!-- ══ 메인 카테고리 ══ -->
+<!-- ══ 사이드바 + 메인 레이아웃 ══ -->
+<div class="app-layout">
+<nav class="sidebar">
 <div class="cat-toggle">
   <button class="cat-btn active" id="cat-daily" onclick="switchCat('daily')">📝 일상 업무</button>
   <button class="cat-btn shield" id="cat-shield" onclick="switchCat('shield')">🛡️ 교사 보호<span id="risk-dot" class="hidden"></span></button>
@@ -539,6 +561,7 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
   <button type="button" class="subtab shelter" data-tab="16" onclick="switchTab(16)">📔 감정 일기</button>
   <button type="button" class="subtab shelter" data-tab="17" onclick="switchTab(17)">🆘 상담 연결</button>
 </div>
+</nav><!-- sidebar 끝 -->
 
 <div class="main">
 
@@ -1242,9 +1265,10 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
   <div class="info-box" style="background:#F5F3FF;border-color:#C4B5FD;color:#5B21B6;margin-top:4px;font-size:12px">
     💡 전화번호는 변경될 수 있으니 이용 전 해당 기관 홈페이지에서 확인하세요.
   </div>
-</div>
+</div><!-- view17 끝 -->
 
-</div>
+</div><!-- main 끝 -->
+</div><!-- app-layout 끝 -->
 
 <!-- 로딩 -->
 <div class="loading hidden" id="loading">
@@ -1828,10 +1852,10 @@ function initAll(){
   initChildSelects();
   setAttDateToday();
   renderEvalList();
-  // 헤더 실제 높이로 cat-toggle top 동적 보정 (모바일 대응)
+  // 헤더 실제 높이로 cat-toggle top 동적 보정 (모바일 전용)
   const hdr = document.querySelector('.header');
   const cat = document.querySelector('.cat-toggle');
-  if(hdr && cat){
+  if(hdr && cat && window.innerWidth < 769){
     const h = hdr.getBoundingClientRect().height;
     cat.style.top = h + 'px';
   }
